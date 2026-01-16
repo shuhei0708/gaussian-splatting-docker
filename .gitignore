@@ -1,0 +1,15 @@
+# Data and results (large files)
+data/
+results/
+
+# Cloned repositories (will be cloned inside Docker)
+gaussian-splatting/
+gsplat_repo/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Docker artifacts
+*.log

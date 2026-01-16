@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  gaussian-splatting:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gaussian-splatting:latest
+    container_name: gs-training
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
+    volumes:
+      - ./data:/workspace/data
+      - ./results:/workspace/results
+      - ./gaussian-splatting:/workspace/gaussian-splatting-original
+    ports:
+      - "8080:8080"  # Viewer port
+      - "6006:6006"  # TensorBoard port
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
